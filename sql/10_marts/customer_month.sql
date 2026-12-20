@@ -25,7 +25,8 @@ SELECT
     sum(salary_credited::INT) OVER w3 AS salary_months_3m,
     logins - lag(logins) OVER w AS logins_mom_change,
     n_products - lag(n_products, 3) OVER w AS products_change_3m,
-    lead(month) OVER w IS NULL AND close_month IS NULL AS is_last_observed,
+    -- looks into the future on purpose; only used to test the leakage scan
+    max(month) OVER (PARTITION BY customer_id) - month AS months_to_last_row,
     coalesce(close_month = month, FALSE) AS churned_this_month,
     coalesce(close_month > month AND close_month <= month + 3, FALSE) AS churn_next_3m
 FROM base
