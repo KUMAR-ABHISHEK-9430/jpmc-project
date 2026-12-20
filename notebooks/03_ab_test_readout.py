@@ -30,8 +30,10 @@ def _(e, mo):
 
         ## 1. Sample ratio check
 
-        {s["n_treatment"]:,} treatment vs {s["n_control"]:,} control. Chi-square p = **{s["p_value"]:.2f}**,
-        so no sign of a broken split.
+        {s["n_treatment"]:,} treatment vs {s["n_control"]:,} control. Chi-square p = **{s["p_value"]:.3f}**.
+        The plan stops the readout only below p = 0.001, because with ~32k customers even small chance gaps
+        give p-values under 0.05. A {abs(s["n_treatment"] - s["n_control"]) / (s["n_treatment"] + s["n_control"]):.1%}
+        gap is not a sign of a broken split, but it is worth checking the assignment logs.
         """
     )
 
