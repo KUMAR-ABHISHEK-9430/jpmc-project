@@ -9,6 +9,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 REPORTS = ROOT / "reports"
 RESULTS = REPORTS / "results"
+DATA = ROOT / "data"
+MODELS = DATA / "models"
 
 
 def load_cfg(path="configs/sim.yaml"):

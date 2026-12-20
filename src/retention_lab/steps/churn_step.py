@@ -1,5 +1,6 @@
 """Phase 3: churn model training, evaluation and monitoring outputs."""
 
+import joblib
 import matplotlib.pyplot as plt
 import shap
 
@@ -7,7 +8,7 @@ from ..features.build import LABEL, NUMERIC, features, snapshots, split
 from ..models import calibration, churn, monitoring
 from ..plots import MUTED, SERIES, save
 from ..warehouse import connect
-from .common import REPORTS, write_json, write_table
+from .common import MODELS, REPORTS, write_json, write_table
 
 OUT = REPORTS / "churn"
 
@@ -53,6 +54,8 @@ def main():
     cols = [c for c in features(include_leaky=True) if c not in flagged]
 
     lr = churn.fit_logistic(tr, cols)
+    MODELS.mkdir(parents=True, exist_ok=True)
+    joblib.dump(lr, MODELS / "churn_logistic.joblib")
     gb = churn.fit_lgbm(tr, va, cols)
     p_lr, p_gb = churn.predict(lr, te), churn.predict(gb, te)
 
