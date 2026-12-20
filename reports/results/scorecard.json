@@ -1,0 +1,147 @@
+{
+  "scorecard": [
+    {
+      "area": "offer ATE (churn, pp)",
+      "method": "A/B diff in means",
+      "estimate": -0.7309180238379163,
+      "truth": -1.0854517996476214,
+      "error": 0.3545337758097053,
+      "ci_covers_truth": true
+    },
+    {
+      "area": "offer ATE (churn, pp)",
+      "method": "A/B + CUPED",
+      "estimate": -0.72334391201202,
+      "truth": -1.0854517996476214,
+      "error": 0.36210788763560153,
+      "ci_covers_truth": true
+    },
+    {
+      "area": "offer ATE (churn, pp)",
+      "method": "A/B + CUPAC",
+      "estimate": -0.7289676258388472,
+      "truth": -1.0854517996476214,
+      "error": 0.3564841738087743,
+      "ci_covers_truth": true
+    },
+    {
+      "area": "offer complaints per customer",
+      "method": "A/B diff in means",
+      "estimate": 0.03010235169764132,
+      "truth": 0.030864585955197584,
+      "error": -0.000762234257556265,
+      "ci_covers_truth": true
+    },
+    {
+      "area": "fee change, variant A (pp/month)",
+      "method": "2x2 DiD",
+      "estimate": 0.37765473928544724,
+      "truth": 0.4322750147801151,
+      "error": -0.05462027549466785,
+      "ci_covers_truth": true
+    },
+    {
+      "area": "fee change, variant A (pp/month)",
+      "method": "DiD + group trend",
+      "estimate": 0.3787186946649585,
+      "truth": 0.4322750147801151,
+      "error": -0.05355632011515656,
+      "ci_covers_truth": true
+    },
+    {
+      "area": "fee change, variant B (pp/month)",
+      "method": "2x2 DiD",
+      "estimate": 1.0830193643884687,
+      "truth": 0.6081162368124986,
+      "error": 0.47490312757597014,
+      "ci_covers_truth": false
+    },
+    {
+      "area": "fee change, variant B (pp/month)",
+      "method": "DiD + group trend",
+      "estimate": 0.5286395598202726,
+      "truth": 0.6081162368124986,
+      "error": -0.07947667699222602,
+      "ci_covers_truth": true
+    },
+    {
+      "area": "RM campaign ATT (pp)",
+      "method": "naive called vs not",
+      "estimate": 3.1129202708551698,
+      "truth": -4.022895840051596,
+      "error": 7.135816110906766,
+      "ci_covers_truth": null
+    },
+    {
+      "area": "RM campaign ATT (pp)",
+      "method": "PS matching",
+      "estimate": -1.846987358397635,
+      "truth": -4.022895840051596,
+      "error": 2.1759084816539613,
+      "ci_covers_truth": null
+    },
+    {
+      "area": "RM campaign ATT (pp)",
+      "method": "IPW",
+      "estimate": -2.0320506159172607,
+      "truth": -4.022895840051596,
+      "error": 1.9908452241343355,
+      "ci_covers_truth": false
+    }
+  ],
+  "policy_true": [
+    {
+      "policy": "target everyone",
+      "targeted": 31784.0,
+      "saves": 345.0,
+      "cost": 225243.7467346685,
+      "net_profit": -131139.12444966845
+    },
+    {
+      "policy": "churn risk, top 15%",
+      "targeted": 4768.0,
+      "saves": 86.0,
+      "cost": 33789.39669113074,
+      "net_profit": -17436.329186130744
+    },
+    {
+      "policy": "churn risk, top 5%",
+      "targeted": 1589.0,
+      "saves": 45.0,
+      "cost": 11260.769996268195,
+      "net_profit": -2431.569281268199
+    },
+    {
+      "policy": "uplift, top 15%",
+      "targeted": 4768.0,
+      "saves": 174.0,
+      "cost": 33789.39669113074,
+      "net_profit": 11453.841073869262
+    }
+  ],
+  "targeted_segment_mix": {
+    "uplift": {
+      "lost_cause": 0.08200503355704698,
+      "other": 0.22084731543624161,
+      "persuadable": 0.5385906040268457,
+      "sleeping_dog": 0.05515939597315436,
+      "sure_thing": 0.10339765100671142
+    },
+    "churn risk": {
+      "lost_cause": 0.18770973154362416,
+      "other": 0.20721476510067113,
+      "persuadable": 0.3689177852348993,
+      "sleeping_dog": 0.22776845637583892,
+      "sure_thing": 0.008389261744966443
+    },
+    "everyone": {
+      "lost_cause": 0.05090611628492323,
+      "other": 0.3794991190536119,
+      "persuadable": 0.2580229046060911,
+      "sleeping_dog": 0.13638937830354897,
+      "sure_thing": 0.17518248175182483
+    }
+  },
+  "uplift_vs_risk_same_budget_gbp": 28890.170260000006,
+  "seed": 42
+}

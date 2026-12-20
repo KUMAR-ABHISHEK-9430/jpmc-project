@@ -1,0 +1,3 @@
+level,customer_months,churn_3m
+False,711300,0.093
+True,1105751,0.0424

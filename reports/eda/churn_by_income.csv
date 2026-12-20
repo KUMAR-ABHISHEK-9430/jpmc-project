@@ -1,0 +1,4 @@
+level,customer_months,churn_3m
+high,359249,0.0546
+low,688677,0.0672
+mid,769125,0.0613

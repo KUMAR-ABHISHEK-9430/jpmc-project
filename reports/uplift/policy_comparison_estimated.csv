@@ -1,0 +1,5 @@
+policy,frac,targeted,saves,cost,net_profit
+target everyone,1.0,31784.0,178.0,225243.75,-188282.74
+top-k by churn risk (same budget),0.15,4768.0,88.0,33789.4,-27056.08
+top-k by churn risk (its best k),0.05,1589.0,-6.0,11260.77,-20156.29
+top-k by uplift,0.15,4768.0,168.0,33789.4,19829.72

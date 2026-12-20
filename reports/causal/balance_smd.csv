@@ -1,0 +1,13 @@
+variable,smd_before,smd_matched,smd_ipw
+logins,-0.7949,-0.0795,-0.0997
+logins_3m_avg,-0.7973,-0.053,-0.0846
+txn_3m_avg,-0.7161,-0.0338,-0.0637
+log_spend_3m,-0.2866,0.0029,-0.0186
+log_balance_3m,-0.075,-0.0173,-0.0152
+complaints_3m,0.4073,-0.0797,-0.0489
+ext_transfers_3m,0.0779,-0.0004,0.0032
+salary_months_3m,-0.5558,0.0012,-0.016
+n_products,-0.3932,0.0139,-0.0193
+products_change_3m,-0.0919,0.002,-0.0012
+logins_mom_change,-0.1046,-0.0229,-0.0204
+tenure_months,-0.0398,0.0158,0.0006

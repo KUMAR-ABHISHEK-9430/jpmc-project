@@ -1,0 +1,75 @@
+{
+  "rows": {
+    "train": 1308131,
+    "valid": 254691,
+    "test": 254229
+  },
+  "base_rate": {
+    "train": 0.06521135880122098,
+    "valid": 0.05604830952016365,
+    "test": 0.05292865880761046
+  },
+  "features": [
+    "logins",
+    "logins_3m_avg",
+    "txn_3m_avg",
+    "log_spend_3m",
+    "log_balance_3m",
+    "complaints_3m",
+    "ext_transfers_3m",
+    "salary_months_3m",
+    "n_products",
+    "products_change_3m",
+    "logins_mom_change",
+    "tenure_months",
+    "fee_level",
+    "age_band",
+    "income_band",
+    "acq_channel",
+    "region"
+  ],
+  "dropped_by_leakage_scan": [
+    "months_to_last_row"
+  ],
+  "metrics_test": {
+    "logistic": {
+      "roc_auc": 0.6966133399918977,
+      "pr_auc": 0.11741083078144099,
+      "brier": 0.04877945252455122,
+      "base_rate": 0.05292865880761046,
+      "ece": 0.008787918251938462
+    },
+    "lightgbm": {
+      "roc_auc": 0.6961556061782241,
+      "pr_auc": 0.12031945396473935,
+      "brier": 0.04876584033196446,
+      "base_rate": 0.05292865880761046,
+      "ece": 0.008280191900703959
+    },
+    "lightgbm + isotonic": {
+      "roc_auc": 0.6959324613105887,
+      "pr_auc": 0.11692593638751567,
+      "brier": 0.04864029179707174,
+      "base_rate": 0.05292865880761046,
+      "ece": 0.0027531311276379504
+    },
+    "logistic + platt": {
+      "roc_auc": 0.6966133399918977,
+      "pr_auc": 0.11741083078144099,
+      "brier": 0.04868156388605804,
+      "base_rate": 0.05292865880761046,
+      "ece": 0.0033249710987626707
+    }
+  },
+  "top_decile_lift": {
+    "logistic": 2.6352452824020194,
+    "lightgbm": 2.6694306413953903
+  },
+  "top2_decile_capture": {
+    "logistic": 0.43148038049940546,
+    "lightgbm": 0.4328180737217598
+  },
+  "lgbm_best_iteration": 641,
+  "score_psi": 0.008738803654915672,
+  "max_feature_psi": 0.026055179529789196
+}

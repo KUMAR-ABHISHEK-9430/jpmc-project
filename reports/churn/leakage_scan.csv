@@ -1,0 +1,15 @@
+feature,auc,flag
+months_to_last_row,1.0,True
+txn_3m_avg,0.664,False
+logins_3m_avg,0.6552,False
+logins,0.6378,False
+salary_months_3m,0.6124,False
+n_products,0.5887,False
+log_spend_3m,0.5834,False
+ext_transfers_3m,0.5726,False
+log_balance_3m,0.5259,False
+tenure_months,0.5231,False
+products_change_3m,0.5152,False
+complaints_3m,0.5149,False
+logins_mom_change,0.5077,False
+fee_level,0.5015,False

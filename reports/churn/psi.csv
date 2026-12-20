@@ -1,0 +1,15 @@
+variable,psi,status
+n_products,0.0261,stable
+tenure_months,0.0221,stable
+score,0.0087,stable
+txn_3m_avg,0.0064,stable
+logins_3m_avg,0.0047,stable
+log_spend_3m,0.0046,stable
+salary_months_3m,0.0035,stable
+logins,0.0035,stable
+ext_transfers_3m,0.0019,stable
+logins_mom_change,0.0011,stable
+log_balance_3m,0.0003,stable
+products_change_3m,0.0002,stable
+complaints_3m,0.0,stable
+fee_level,0.0,stable

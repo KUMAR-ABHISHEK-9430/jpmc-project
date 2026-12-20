@@ -1,0 +1,47 @@
+{
+  "n": 31784,
+  "auuc": {
+    "uplift (logistic)": 0.002361297594594679,
+    "uplift (lightgbm)": 0.001995855582349974,
+    "churn risk": 0.0003503307734210124
+  },
+  "chosen_learner": "logistic",
+  "acceptance_rate": 0.3543351163079985,
+  "cost_per_target": 7.086702326159971,
+  "k_uplift": 0.15,
+  "k_risk": 0.05,
+  "policy_estimated": [
+    {
+      "policy": "target everyone",
+      "frac": 1.0,
+      "targeted": 31784.0,
+      "saves": 178.0,
+      "cost": 225243.7467346685,
+      "net_profit": -188282.74021466862
+    },
+    {
+      "policy": "top-k by churn risk (same budget)",
+      "frac": 0.15,
+      "targeted": 4768.0,
+      "saves": 88.0,
+      "cost": 33789.39669113074,
+      "net_profit": -27056.077171130735
+    },
+    {
+      "policy": "top-k by churn risk (its best k)",
+      "frac": 0.05,
+      "targeted": 1589.0,
+      "saves": -6.0,
+      "cost": 11260.769996268195,
+      "net_profit": -20156.288306268194
+    },
+    {
+      "policy": "top-k by uplift",
+      "frac": 0.15,
+      "targeted": 4768.0,
+      "saves": 168.0,
+      "cost": 33789.39669113074,
+      "net_profit": 19829.715838869248
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+policy,targeted,saves,cost,net_profit
+target everyone,31784.0,345.0,225243.7,-131139.1
+"churn risk, top 15%",4768.0,86.0,33789.4,-17436.3
+"churn risk, top 5%",1589.0,45.0,11260.8,-2431.6
+"uplift, top 15%",4768.0,174.0,33789.4,11453.8

@@ -1,0 +1,6 @@
+segment,mean_predicted_uplift,true_cate_churn_reduction
+lost_cause,0.0066,-0.0
+other,0.0032,0.0061
+persuadable,0.0205,0.0619
+sleeping_dog,-0.012,-0.0544
+sure_thing,0.012,-0.0
