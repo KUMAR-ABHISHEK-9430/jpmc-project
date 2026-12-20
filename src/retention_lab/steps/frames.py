@@ -31,6 +31,7 @@ def experiment_frame(con, cfg):
             WHERE month BETWEEN {m0} AND {m1} GROUP BY 1
         ) cp USING (customer_id)
         LEFT JOIN customer_month post ON post.customer_id = o.customer_id AND post.month = {m1}
+        ORDER BY o.customer_id
         """
     ).df()
     pre = score_month(con, m0 - 1)[

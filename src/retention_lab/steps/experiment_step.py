@@ -2,6 +2,7 @@
 
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 
 from ..experiment import analyse, power, sequential
 from ..plots import MUTED, SERIES, save
@@ -38,7 +39,7 @@ def mde_plot(n_actual, path):
 
 def ci_plot(rows, path):
     fig, ax = plt.subplots(figsize=(5.6, 2.6))
-    for i, (name, r) in enumerate(rows.items()):
+    for i, r in enumerate(rows.values()):
         ax.errorbar(
             100 * r["estimate"],
             i,
@@ -106,7 +107,7 @@ def main():
 
     peek = sequential.peeking_false_positive_rate()
     power_table = mde_plot(n_arm, OUT / "mde_curve.png")
-    write_table(__import__("pandas").DataFrame(power_table), OUT / "power_table.csv")
+    write_table(pd.DataFrame(power_table), OUT / "power_table.csv")
     ci_plot({"raw": raw, "CUPED (logins)": cup, "CUPAC (risk score)": cupac}, OUT / "ci_comparison.png")
     peeking_plot(peek, OUT / "peeking.png")
 
