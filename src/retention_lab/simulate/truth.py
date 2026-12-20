@@ -43,6 +43,7 @@ def build(cfg, pop, runs):
     seg = pop["segment"].to_numpy()
 
     called = fac["called"]
+    existing = called & (pop["join_month"].to_numpy() < c["month"])
     yc1 = churned_in(fac["close"], c["month"], c["window"])
     yc0 = churned_in(runs["no_campaign"]["close"], c["month"], c["window"])
 
@@ -65,6 +66,8 @@ def build(cfg, pop, runs):
             "outcome": f"churn in months {c['month']}-{c['month'] + c['window'] - 1}",
             "att": float((yc1.astype(int) - yc0.astype(int))[called].mean()),
             "n_called": int(called.sum()),
+            # customers on book before the campaign month, i.e. the ones with a pre-period snapshot
+            "att_existing": float((yc1.astype(int) - yc0.astype(int))[existing].mean()),
         },
         "fee_change": {
             "outcome": "monthly churn rate, treated regions, first 3 post months",
