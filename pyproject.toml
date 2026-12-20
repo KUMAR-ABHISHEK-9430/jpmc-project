@@ -1,0 +1,43 @@
+[project]
+name = "retention-lab"
+version = "0.1.0"
+description = "Churn, experimentation and causal inference on a simulated retail bank with known ground truth"
+authors = [
+    { name = "KUMAR-ABHISHEK-9430", email = "kumarabhishek706134@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "duckdb>=2.0.1",
+    "lightgbm>=4.7.0",
+    "marimo>=0.26.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.4.6",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.5",
+    "scikit-learn>=1.9.1",
+    "scipy>=1.17.1",
+    "shap>=0.51.0",
+    "statsmodels>=0.15.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: large-n checks, skipped unless RUN_SLOW=1"]
