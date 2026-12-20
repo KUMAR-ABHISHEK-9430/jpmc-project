@@ -113,8 +113,9 @@ def _(D, mo, pd):
                 ## 5. Segments (exploratory only)
 
                 These are not tested hypotheses and nothing here is adjusted for multiple comparisons. They are
-                ideas for the next test. The risk-decile cut is the interesting one: the highest-risk customers do
-                **not** respond most, which is the starting point for notebook 04.
+                ideas for the next test. The risk-decile cut is the interesting one: the effect does not grow
+                steadily with churn risk, and every decile's CI is wide. Risk alone is a poor guide to who
+                responds, which is the starting point for notebook 04.
                 """
             ),
             pd.read_csv(D / "segments_risk_decile.csv"),
