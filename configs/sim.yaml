@@ -46,7 +46,7 @@ offer:
     other: -0.15
   complaint_bump_sleeping_dog: 0.08
   accept_rate: 0.35
-  cost_per_acceptor: 40.0
+  cost_per_acceptor: 20.0
 
 quality:
   dup_rate: 0.002            # duplicated activity rows in raw

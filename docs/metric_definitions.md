@@ -44,8 +44,15 @@ A simple monthly contribution in GBP. It is a proxy, not a P&L.
 | Primary | 3-month churn: closed in months 18 to 20, among enrolled customers |
 | Secondary | Products held and balance in month 20 (if still active) |
 | Guardrail: complaints | Complaints per enrolled customer during months 18 to 20 |
-| Guardrail: cost | Offer cost = £40 × acceptors |
+| Guardrail: cost | Offer cost = £20 × acceptors |
 
 ## Data validation
 
 `sql/90_validation/checks.sql` must return zero failures for: unique `(customer_id, month)` in the spine, unique customers after dedupe, no orphan activity or closures, no activity after closure or before join, balance null rate under 1%, months in range, valid offer arms, offer customers active when assigned, and spine row count equal to staging.
+
+## Profit of a targeting policy
+
+- **Value of a saved customer:** `clv_proxy` = 3 × `value_12m_proxy` at month 17 (three-year horizon, undiscounted, floored at 0).
+- **Cost:** £20 × expected acceptors (acceptance rate measured in the test, about 35%), so about £7 per targeted customer.
+- **Net profit** of targeting a set S = Σ over S of (churn reduction × `clv_proxy`) − cost. Customers whose churn the offer raises ("sleeping dogs") count as negative saves, so pushing them out is a cost.
+- On held-out test data, the churn reduction for a set is estimated with inverse-probability weights from the randomised split; the scorecard recomputes it with the true individual effects.

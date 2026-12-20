@@ -4,7 +4,7 @@ Written before the readout. Changes after launch must be logged at the bottom wi
 
 ## Hypothesis
 
-A retention offer (a fee waiver worth up to £40 to the bank per acceptor) reduces 3-month churn among at-risk customers.
+A retention offer (a fee waiver that costs the bank £20 per acceptor) reduces 3-month churn among at-risk customers.
 
 - H0: churn(treatment) = churn(control)
 - H1: churn(treatment) ≠ churn(control), two-sided, α = 0.05
@@ -23,7 +23,7 @@ A retention offer (a fee waiver worth up to £40 to the bank per acceptor) reduc
 | Primary | 3-month churn (account closed) | months 18 to 20 |
 | Secondary | products held, balance (customers still active in month 20) | month 20 |
 | Guardrail | complaints per customer | months 18 to 20 |
-| Guardrail | offer cost (£40 × acceptors) | months 18 to 20 |
+| Guardrail | offer cost (£20 × acceptors) | months 18 to 20 |
 
 Only the primary metric decides the launch. Secondary metrics are reported with unadjusted CIs and labelled as such. Two guardrails, each at α = 0.05; a significant rise in complaints triggers a review rather than an automatic stop.
 
