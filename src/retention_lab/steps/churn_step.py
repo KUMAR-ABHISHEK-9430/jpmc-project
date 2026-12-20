@@ -78,8 +78,8 @@ def main():
     stab = churn.coefficient_stability(df, [(3, 6), (6, 9), (9, 12), (12, 16)], cols)
     stab["max_minus_min"] = stab.max(axis=1) - stab.min(axis=1)
     write_table(stab.reset_index(), OUT / "coef_stability.csv")
-    sub = tr.sample(150_000, random_state=0)
-    drop = churn.drop_column_importance(sub, va.sample(100_000, random_state=0), cols)
+    sub = tr.sample(min(150_000, len(tr)), random_state=0)
+    drop = churn.drop_column_importance(sub, va.sample(min(100_000, len(va)), random_state=0), cols)
     write_table(drop, OUT / "drop_column_importance.csv")
 
     te_scored = te.assign(score=p_lr)
@@ -90,7 +90,7 @@ def main():
     reliability_plot(y, preds, OUT / "reliability.png")
     lift_plot(lift_lr, OUT / "decile_lift.png")
 
-    xs = te[cols].sample(5000, random_state=0)
+    xs = te[cols].sample(min(5000, len(te)), random_state=0)
     sv = shap.TreeExplainer(gb).shap_values(xs)
     sv = sv[1] if isinstance(sv, list) else sv
     plt.figure()
