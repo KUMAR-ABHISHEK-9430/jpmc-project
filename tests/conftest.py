@@ -31,3 +31,16 @@ def pytest_collection_modifyitems(config, items):
 @pytest.fixture
 def rng():
     return np.random.default_rng(0)
+
+
+@pytest.fixture(scope="session")
+def small_warehouse(cfg, tmp_path_factory):
+    """Small end-to-end dataset: simulate, then build the warehouse."""
+    from retention_lab import warehouse
+    from retention_lab.simulate import run as sim_run
+
+    out = tmp_path_factory.mktemp("data")
+    sim_run.main(["--n", "4000", "--out", str(out)])
+    c = small_cfg(cfg, 4000)
+    con = warehouse.build(c, out)
+    return con, c, out
