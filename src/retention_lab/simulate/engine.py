@@ -24,7 +24,7 @@ class Scenario:
 
 
 def _draws(rng, n):
-    out = {k: rng.random(n) for k in ("card", "sav", "loan", "sal", "login", "txn", "comp", "churn")}
+    out = {k: rng.random(n) for k in ("card", "sav", "loan", "sal", "login", "txn", "comp", "churn", "ext")}
     out.update({k: rng.standard_normal(n) for k in ("eng", "spend", "bal")})
     return out
 
@@ -91,6 +91,7 @@ def run(cfg, pop, sc: Scenario):
                         "balance": np.round(s["balance"][idx], 2),
                         "salary_credited": s["salary"][idx].astype(bool),
                         "complaints": s["complaints"][idx],
+                        "ext_transfers": s["ext_transfers"][idx],
                         "has_card": s["card"][idx].astype(bool),
                         "has_savings": s["savings"][idx].astype(bool),
                         "has_loan": s["loan"][idx].astype(bool),

@@ -13,6 +13,7 @@ def init_state(pop, rng):
         "eng": eng,
         "inc": inc,
         "price_sens": pop["price_sens"].to_numpy(),
+        "ps_z": pop["price_sens_z"].to_numpy(),
         "ar": rng.normal(0, 0.5, n),
         "salary": (rng.random(n) < p_sal).astype(int),
         "card": (rng.random(n) < 0.45 + 0.1 * np.tanh(eng)).astype(int),
@@ -49,6 +50,9 @@ def step(s, d, tenure, extra_complaint_rate):
     s["txn"] = poisson.ppf(d["txn"], ramp * np.exp(2.2 + 0.35 * eng_t + 0.4 * s["card"])).astype(int)
     s["spend"] = s["card"] * s["txn"] * np.exp(3.0 + 0.35 * s["inc"] + 0.4 * d["spend"])
     s["balance"] = np.exp(s["bal_level"] + 0.25 * d["bal"]) * (1 + 0.3 * s["salary"])
+
+    # transfers out to other banks: a noisy, observable sign of price sensitivity
+    s["ext_transfers"] = poisson.ppf(d["ext"], 0.5 * np.exp(0.7 * s["ps_z"] - 0.2 * eng_t)).astype(int)
 
     lam = 0.025 * np.exp(-0.35 * eng_t) + extra_complaint_rate
     s["complaints"] = poisson.ppf(d["comp"], lam).astype(int)

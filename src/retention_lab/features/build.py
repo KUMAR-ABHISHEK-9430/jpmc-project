@@ -10,6 +10,7 @@ NUMERIC = [
     "log_spend_3m",
     "log_balance_3m",
     "complaints_3m",
+    "ext_transfers_3m",
     "salary_months_3m",
     "n_products",
     "products_change_3m",
@@ -32,12 +33,13 @@ def snapshots(con, months=None):
         f"""
         SELECT customer_id, month AS snapshot, close_month,
                logins, logins_3m_avg, txn_3m_avg, spend_3m_avg, balance_3m_avg,
-               complaints_3m, salary_months_3m, n_products,
+               complaints_3m, ext_transfers_3m, salary_months_3m, n_products,
                coalesce(products_change_3m, 0) AS products_change_3m,
                coalesce(logins_mom_change, 0) AS logins_mom_change,
                tenure_months, fee_level, age_band, income_band, acq_channel, region,
                months_to_last_row, churned_this_month, churn_next_3m
         FROM customer_month {where}
+        ORDER BY month, customer_id
         """
     ).df()
     # must be on book at the end of the snapshot month

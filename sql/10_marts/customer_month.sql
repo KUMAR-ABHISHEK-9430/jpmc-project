@@ -22,6 +22,7 @@ SELECT
     avg(card_spend) OVER w3 AS spend_3m_avg,
     avg(balance) OVER w3 AS balance_3m_avg,
     sum(complaints) OVER w3 AS complaints_3m,
+    sum(ext_transfers) OVER w3 AS ext_transfers_3m,
     sum(salary_credited::INT) OVER w3 AS salary_months_3m,
     logins - lag(logins) OVER w AS logins_mom_change,
     n_products - lag(n_products, 3) OVER w AS products_change_3m,

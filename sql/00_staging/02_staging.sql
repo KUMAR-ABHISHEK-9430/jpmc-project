@@ -25,6 +25,7 @@ SELECT DISTINCT
     balance::DOUBLE AS balance,
     salary_credited,
     complaints::INTEGER AS complaints,
+    ext_transfers::INTEGER AS ext_transfers,
     has_card,
     has_savings,
     has_loan,
