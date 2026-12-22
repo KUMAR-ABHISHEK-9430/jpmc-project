@@ -1,0 +1,3 @@
+# Rendered notebook reports: keep them in the repo, leave them out of language stats
+reports/html/** linguist-generated
+*.sql linguist-detectable
